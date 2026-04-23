@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Финальная миссия: Восстановление системы</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0f1a2a 100%);
+            margin: 0;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .mission-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #fefefe;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            padding: 28px 30px 38px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mission-badge {
+            background: #ff8800;
+            color: #1a1a2e;
+            font-size: 0.8rem;
+            padding: 5px 15px;
+            border-radius: 60px;
+            font-weight: bold;
+        }
+
+        .story {
+            background: #1e2a3a;
+            color: #eef4ff;
+            padding: 20px 24px;
+            border-radius: 32px;
+            margin: 20px 0;
+            border-left: 8px solid #ffaa33;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .formula {
+            background: #00000010;
+            padding: 16px 20px;
+            border-radius: 28px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            text-align: center;
+            font-weight: bold;
+            color: #c97e00;
+            border: 2px dashed #ffaa33;
+            margin-bottom: 28px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            border: 1px solid #c0cfdf;
+            padding: 10px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #ffeed9;
+            color: #5a3e00;
+            font-weight: 800;
+        }
+
+        .auto-cell {
+            background: #fef7e8;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .code-section {
+            background: #f0f4fa;
+            border-radius: 36px;
+            padding: 20px 24px;
+            margin: 28px 0 20px;
+            text-align: center;
+            border: 2px solid #ffcc66;
+        }
+
+        .code-input {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .code-input input {
+            font-size: 1.4rem;
+            padding: 12px 20px;
+            width: 220px;
+            text-align: center;
+            font-family: monospace;
+            font-weight: bold;
+            border: 3px solid #ccc;
+            border-radius: 60px;
+            letter-spacing: 2px;
+        }
+
+        button {
+            background: #ff8800;
+            color: #1e2a2a;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: monospace;
+        }
+
+        button:hover {
+            background: #e07c00;
+            transform: scale(1.02);
+        }
+
+        .reset-btn {
+            background: #2c3e66;
+            color: white;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 16px;
+            border-radius: 28px;
+            background: #eef2fa;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 8px solid #28a745;
+        }
+
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 8px solid #dc3545;
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 28px;
+            color: #7e8c8f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mission-container">
+    <h1>
+        🚨 ФИНАЛЬНАЯ МИССИЯ
+        <span class="mission-badge">Восстановление системы</span>
+    </h1>
+    
+    <div class="story">
+        🔐 <strong>Сюжет:</strong> Виртуальная система «Логикон» вышла из строя. 
+        Для перезагрузки необходимо определить правильную комбинацию логических условий.
+        <br><br>
+        📡 Аналитический модуль передал аварийное выражение:<br>
+        <strong>F = (НЕ A И B) ИЛИ (A И НЕ C)</strong><br><br>
+        🧩 Ваша задача: построить таблицу истинности, найти все наборы (A,B,C), 
+        при которых F = 1, и ввести <strong>секретный код</strong> — последовательность 
+        значений A,B,C (подряд, без пробелов) для любого из этих наборов, 
+        который разблокирует систему.
+    </div>
+
+    <div class="formula">
+        🧠 F = (¬A ∧ B) ∨ (A ∧ ¬C)
+    </div>
+
+    <div class="table-wrapper">
+        <table id="truthTable">
+            <thead>
+                <tr><th>A</th><th>B</th><th>C</th><th>¬A</th><th>¬C</th><th>(¬A ∧ B)</th><th>(A ∧ ¬C)</th><th><strong>F</strong></th></tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- динамическое заполнение -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="code-section">
+        <strong>🔑 СЕКРЕТНЫЙ КОД ДОСТУПА</strong><br>
+        <span style="font-size: 0.85rem;">Введите любой набор A B C (три цифры подряд), при котором F = 1</span>
+        <div class="code-input">
+            <input type="text" id="codeInput" maxlength="3" placeholder="например: 101" pattern="[01]{3}">
+            <button id="verifyCodeBtn">✅ Активировать код</button>
+            <button id="resetTableBtn" class="reset-btn">🔄 Сбросить таблицу</button>
+        </div>
+        <div id="feedbackMessage" class="feedback" style="display: none;"></div>
+    </div>
+
+    <footer>
+        💡 Подсказка: истинные наборы — это те, где F = 1. Введите их как трёхзначный код (ABC).<br>
+        🧪 Система ждёт правильный код для восстановления.
+    </footer>
+</div>
+
+<script>
+    // все комбинации A,B,C
+    const combinations = [
+        { A: 0, B: 0, C: 0 },
+        { A: 0, B: 0, C: 1 },
+        { A: 0, B: 1, C: 0 },
+        { A: 0, B: 1, C: 1 },
+        { A: 1, B: 0, C: 0 },
+        { A: 1, B: 0, C: 1 },
+        { A: 1, B: 1, C: 0 },
+        { A: 1, B: 1, C: 1 }
+    ];
+
+    // функция вычисления F = (¬A ∧ B) ∨ (A ∧ ¬C)
+    function computeF(A, B, C) {
+        const notA = A === 0 ? 1 : 0;
+        const notC = C === 0 ? 1 : 0;
+        const left = (notA === 1 && B === 1) ? 1 : 0;
+        const right = (A === 1 && notC === 1) ? 1 : 0;
+        return (left === 1 || right === 1) ? 1 : 0;
+    }
+
+    // получить все данные для строки
+    function getRowData(rowIdx) {
+        const { A, B, C } = combinations[rowIdx];
+        const notA = A === 0 ? 1 : 0;
+        const notC = C === 0 ? 1 : 0;
+        const left = (notA === 1 && B === 1) ? 1 : 0;
+        const right = (A === 1 && notC === 1) ? 1 : 0;
+        const F = computeF(A, B, C);
+        return { A, B, C, notA, notC, left, right, F };
+    }
+
+    // отрисовать таблицу с правильными значениями F
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        for (let i = 0; i < combinations.length; i++) {
+            const { A, B, C, notA, notC, left, right, F } = getRowData(i);
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = A;
+            row.insertCell(1).innerText = B;
+            row.insertCell(2).innerText = C;
+            row.insertCell(3).innerText = notA;
+            row.insertCell(4).innerText = notC;
+            row.insertCell(5).innerText = left;
+            row.insertCell(6).innerText = right;
+            const fCell = row.insertCell(7);
+            fCell.innerText = F;
+            if (F === 1) {
+                fCell.style.backgroundColor = "#d4edda";
+                fCell.style.fontWeight = "bold";
+                fCell.style.color = "#155724";
+            } else {
+                fCell.style.backgroundColor = "#ffe6e6";
+            }
+        }
+    }
+
+    // найти все наборы, где F = 1 (как строки "ABC")
+    function getValidCodes() {
+        const valid = [];
+        for (let i = 0; i < combinations.length; i++) {
+            const { A, B, C, F } = getRowData(i);
+            if (F === 1) {
+                valid.push(`${A}${B}${C}`);
+            }
+        }
+        return valid;
+    }
+
+    // проверка введённого кода
+    function verifyCode() {
+        const inputField = document.getElementById('codeInput');
+        let code = inputField.value.trim();
+        const feedbackDiv = document.getElementById('feedbackMessage');
+        
+        // валидация: три символа 0 или 1
+        if (!/^[01]{3}$/.test(code)) {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.className = 'feedback fail';
+            feedbackDiv.innerHTML = '❌ ОШИБКА: Код должен состоять ровно из трёх цифр (0 или 1). Пример: 101';
+            return;
+        }
+        
+        const validCodes = getValidCodes();
+        if (validCodes.includes(code)) {
+            // успех
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.className = 'feedback success';
+            feedbackDiv.innerHTML = `
+                ✅ 🎉 <strong>СИСТЕМА ВОССТАНОВЛЕНА!</strong> 🎉 ✅<br>
+                Код ${code} является корректным набором (A=${code[0]}, B=${code[1]}, C=${code[2]}), при котором F = 1.<br>
+                🔓 Доступ разблокирован. Миссия выполнена!
+            `;
+            // дополнительный эффект
+            const container = document.querySelector('.mission-container');
+            container.style.boxShadow = "0 0 0 3px #ffcc00, 0 30px 50px black";
+            setTimeout(() => {
+                container.style.boxShadow = "0 30px 50px rgba(0, 0, 0, 0.5)";
+            }, 800);
+        } else {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.className = 'feedback fail';
+            const trueList = validCodes.join(', ');
+            feedbackDiv.innerHTML = `
+                ❌ <strong>ДОСТУП ЗАПРЕЩЁН</strong> ❌<br>
+                Код ${code} не является набором, при котором F = 1.<br>
+                <strong>Подсказка:</strong> истинные наборы: ${trueList}.<br>
+                Постройте таблицу истинности и выберите любой из них.
+            `;
+        }
+    }
+    
+    // сброс таблицы (перерисовать заново) и очистка сообщений
+    function resetTable() {
+        renderTable();
+        const feedbackDiv = document.getElementById('feedbackMessage');
+        feedbackDiv.style.display = 'none';
+        feedbackDiv.innerHTML = '';
+        document.getElementById('codeInput').value = '';
+        const container = document.querySelector('.mission-container');
+        container.style.boxShadow = "0 30px 50px rgba(0, 0, 0, 0.5)";
+    }
+
+    // инициализация событий
+    document.addEventListener('DOMContentLoaded', () => {
+        renderTable();
+        const verifyBtn = document.getElementById('verifyCodeBtn');
+        const resetBtn = document.getElementById('resetTableBtn');
+        verifyBtn.addEventListener('click', verifyCode);
+        resetBtn.addEventListener('click', resetTable);
+        
+        // нажатие Enter в поле ввода
+        const codeInput = document.getElementById('codeInput');
+        codeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyCode();
+            }
+        });
+    });
+</script>
+</body>
+</html>
